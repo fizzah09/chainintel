@@ -14,7 +14,11 @@ export function allowed(s, key) {
   if (key === 'CaseReview') return can(s, 'approve_review') || s.session.role === 'cm';
   if (PERM[key] && !can(s, PERM[key])) return false;
   const r = s.session.role;
-  // Platform staff do not see tenant case data.
-  if ((r === 'pa' || r === 'sa') && /^Case|^Evidence|^Alert|^Watchlist(?!List)/.test(key) && key !== 'CaseAuditTrail') return false;
+  // Platform staff do not see tenant case, wallet monitoring, transaction tracing, or report data, and do not raise complaints.
+  if ((r === 'pa' || r === 'sa') && (/^Case|^Evidence|^Alert|^Watchlist(?!List)|^Wallet|^RiskAssessment|^Transaction|^Trace|^Report/.test(key) || key === 'RaiseComplaint') && key !== 'CaseAuditTrail') return false;
+  // Bank Admin does not access Cases module
+  if (r === 'ba' && /^Case/.test(key)) return false;
+  // Tenant Management is handled by Platform Admin, not Super Admin.
+  if (r === 'sa' && (key === 'SA_Tenants' || key === 'SA_TenantCreate' || key === 'PA_Tenants')) return false;
   return true;
 }

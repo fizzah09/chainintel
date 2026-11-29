@@ -40,30 +40,6 @@ export default function Screen() {
                 Platform Overview
               </span>
             </DLink>
-            <DLink href="/wallets">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" />
-                <path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z" />
-                <circle cx="16" cy="13.5" r="1.2" />
-              </svg>
-              <span>
-                Wallet Monitoring
-              </span>
-            </DLink>
-            <DLink href="/trace">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 7h12l-3-3M17 17H5l3 3" />
-              </svg>
-              <span>
-                Transaction Tracing
-              </span>
-            </DLink>
-            <DLink href="/reports/new">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
-              <span>
-                Generate report
-              </span>
-            </DLink>
           </div>
           <div className="nh">
             Platform
@@ -138,19 +114,10 @@ export default function Screen() {
                 Operations Audit Logs
               </span>
             </DLink>
-            <DLink href="/platform/settings">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
-              </svg>
-              <span>
-                Platform Settings
-              </span>
-            </DLink>
-            <DLink href="/complaints/new">
+            <DLink href="/complaints">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg>
               <span>
-                Raise a complaint
+                Complaint Management
               </span>
             </DLink>
           </div>

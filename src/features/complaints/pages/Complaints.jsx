@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { pathOf } from '../../../app/config/paths';
-import { Btn, Card, DataTable, Head, Modal, Note, Prio, SelectIn, Stack, Status, TextArea, useToast } from '../../../components/ui';
+import { Btn, Card, DataTable, Head, Kpis, Modal, Note, Prio, SelectIn, Stack, Status, TextArea, useToast } from '../../../components/ui';
 import { fd } from '../../../lib/format';
 import { act, useStore } from '../../../mocks/store';
 
@@ -20,18 +20,35 @@ export function Complaints() {
     </>;
   }
 
-  const open = (c) => { setTarget(c); setStatus(c.status === 'Resolved' ? 'Resolved' : 'In progress'); setReply(c.reply || ''); setErr(''); };
+  const isPa = s.session.role === 'pa';
+  const open = (c) => { setTarget(c); setStatus('Resolved'); setReply(c.reply || ''); setErr(''); };
   const save = () => {
+    if (!isPa) return;
     if (!reply.trim()) return setErr('Write a reply before saving.');
     act.answerComplaint(target.id, status, reply.trim());
     toast(`${target.id} ${status.toLowerCase()}`);
     setTarget(null);
   };
 
+  const openCount = s.complaints.filter((c) => c.status === 'Open').length;
+  const inProgCount = s.complaints.filter((c) => c.status === 'In progress').length;
+  const resolvedCount = s.complaints.filter((c) => c.status === 'Resolved').length;
+
   return <>
-    <Head title="Complaints" desc="Complaints raised by bank admins. Reply here; the bank admin is notified." />
+    <Head title="Complaint Management" desc={isPa ? 'Complaints raised by bank admins. Resolve and update status here; the bank admin is notified.' : 'Complaints raised by bank admins. Open a complaint to view details.'} />
+    <Kpis items={[
+      ['Open', openCount, 'Awaiting response', openCount > 0 ? 'crit' : undefined],
+      ['In progress', inProgCount, 'Being investigated', inProgCount > 0 ? 'mod' : undefined],
+      ['Resolved', resolvedCount, 'Closed complaints', 'low'],
+      ['Total complaints', s.complaints.length, 'All time'],
+    ]} />
     <Card>
-      <DataTable exportName="complaints" search="Search complaints" searchText={(c) => c.id + c.subject + c.by} rows={s.complaints} size={10} defaultSort={{ i: 6, d: -1 }} cols={[
+      <DataTable exportName="complaints" search="Search complaints" searchText={(c) => c.id + c.subject + c.by} rows={s.complaints} size={10} defaultSort={{ i: 6, d: -1 }}
+        filters={[
+          { label: 'Status', options: ['Open', 'In progress', 'Resolved'], test: (c, v) => c.status === v },
+          { label: 'Priority', options: ['High', 'Medium', 'Low'], test: (c, v) => c.priority === v },
+        ]}
+        cols={[
         { h: 'ID', render: (c) => <button className="link mono" onClick={() => { act.setCtx({ complaint: c.id }); nav(pathOf('ComplaintDetail')); }}>{c.id}</button>, val: (c) => c.id },
         { h: 'Raised by', render: (c) => c.by, val: (c) => c.by },
         { h: 'Subject', render: (c) => c.subject, val: (c) => c.subject },
@@ -39,7 +56,7 @@ export function Complaints() {
         { h: 'Status', render: (c) => <Status s={c.status} />, val: (c) => c.status },
         { h: 'Handled by', render: (c) => c.handledBy || '—', val: (c) => c.handledBy },
         { h: 'Updated', render: (c) => fd(c.updated), val: (c) => c.updated },
-        { h: '', render: (c) => <Btn sm kind="pri" onClick={() => open(c)}>Resolve</Btn> },
+        ...(isPa ? [{ h: '', render: (c) => <Btn sm kind="pri" onClick={() => open(c)}>Resolve</Btn> }] : []),
       ]} />
     </Card>
     <Modal open={!!target} title={`Reply to ${target?.id || ''}`} onClose={() => setTarget(null)} footer={<>
@@ -50,7 +67,7 @@ export function Complaints() {
         <p className="mu" style={{ marginTop: 0 }}>{target.subject} · raised by {target.by} on {fd(target.raisedAt)}</p>
         <Stack gap={14}>
           <SelectIn label="Status" value={status} onChange={setStatus} options={['In progress', 'Resolved']} />
-          <TextArea label="Reply" req value={reply} onChange={(x) => { setReply(x); setErr(''); }} err={err} />
+          <TextArea label="Reply" req value={reply} onChange={(x) => { setReply(x); setErr(''); }} err={err} placeholder="Write a reply (e.g. Your complaint has been resolved)." />
         </Stack>
       </>}
     </Modal>

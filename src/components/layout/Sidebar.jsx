@@ -8,7 +8,7 @@ import { pathOf, homeOf } from '../../app/config/paths';
 
 // Menu items that stand for a family of screens.
 const ALIAS = { INV_MyCases: 'CaseList', INV_Reports: 'ReportLibrary', CM_ReviewQueue: 'REV_Queue' };
-const parent = (k) => (/^Wallet(?!Monitoring)|^RiskAssessment/.test(k) ? 'WalletMonitoring' : /^Case(?!List)|^Evidence/.test(k) ? 'CaseList' : /^Trace|^Transaction(?!Tracing)/.test(k) ? 'TransactionTracing' : /^Watchlist(?!List)/.test(k) ? 'WatchlistList' : /^Alert(?!sDash)/.test(k) ? 'AlertsDashboard' : /^Report(?!Library)/.test(k) ? 'ReportLibrary' : k);
+const parent = (k) => (/^Wallet(?!Monitoring)|^RiskAssessment/.test(k) ? 'WalletMonitoring' : /^Case(?!List)|^Evidence/.test(k) ? 'CaseList' : /^Trace|^Transaction(?!Tracing)/.test(k) ? 'TransactionTracing' : /^Watchlist(?!List)/.test(k) ? 'WatchlistList' : /^Alert(?!sDash)/.test(k) ? 'AlertsDashboard' : /^Report(?!Library|Builder)/.test(k) ? 'ReportLibrary' : k);
 
 function NavItem({ it, page }) {
   const k = ALIAS[it.key] || it.key;

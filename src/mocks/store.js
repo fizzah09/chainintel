@@ -9,7 +9,10 @@ let state;
 try { const raw = localStorage.getItem(KEY); state = raw ? JSON.parse(raw) : null; if (state && state.v !== 3) state = null; } catch { state = null; }
 if (!state) state = seed();
 if (!state.monitor) state.monitor = { clock: BASE_AS_OF, runs: [], snapshots: {} };
-if (!state.complaints) { const fresh = seed(); state.complaints = fresh.complaints; state.counters = { ...state.counters, cmp: fresh.counters.cmp }; }
+if (!state.complaints || !state.complaints.length) { const fresh = seed(); state.complaints = fresh.complaints; state.counters = { ...state.counters, cmp: fresh.counters.cmp }; }
+if (!state.tenants || !state.tenants.length) state.tenants = seed().tenants;
+if (!state.providers || !state.providers.length) state.providers = seed().providers;
+state.users = (state.users || []).map((u) => { const a = ACCOUNTS.find((x) => x.email.toLowerCase() === u.email.toLowerCase()); return { ...u, bank: u.bank || a?.bank || state.settings.orgName }; });
 state.complaints = state.complaints.map((c) => { const f = seed().complaints.find((x) => x.id === c.id) || {}; return { ...f, ...c, caseId: c.caseId ?? f.caseId ?? '', thread: c.thread ?? [] }; });
 setCfg(state.cfg);
 setAsOf(state.monitor.clock);

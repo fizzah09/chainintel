@@ -13,7 +13,7 @@ export function BaUsers() {
 
   return <>
     <Head title="Users and roles" desc="Invite users, assign roles and manage access for your bank."
-      acts={<><Btn to={pathOf('BA_Permissions')}>Permission matrix</Btn><Btn kind="pri" icon="plus" to={pathOf('BA_Invite')}>Invite user</Btn></>} />
+      acts={<Btn kind="pri" icon="plus" to={pathOf('BA_Invite')}>Invite user</Btn>} />
     <Card>
       <DataTable exportName="users" search="Search users" searchText={(u) => u.name + u.email} rows={rows} filters={[
         { label: 'Role', options: ROLE_OPTS.map((x) => x[1]), test: (u, v) => ROLE_NAMES[u.role] === v },

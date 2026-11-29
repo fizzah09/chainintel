@@ -63,7 +63,6 @@ import { RevHistory } from '../../features/reviewer/pages/ReviewHistory';
 import { RevQueue } from '../../features/reviewer/pages/ReviewQueue';
 import { Prefs } from '../../features/settings/pages/PersonalPrefs';
 import { Profile } from '../../features/settings/pages/ProfilePage';
-import { SuperSettings } from '../../features/super-admin/pages/SuperSettings';
 import { SaNetworks } from '../../features/super-admin/pages/BlockchainNetworks';
 import { SaTenantCreate } from '../../features/super-admin/pages/CreateTenant';
 import { SaProviders } from '../../features/super-admin/pages/DataProviders';
@@ -161,7 +160,7 @@ const SCREENS = {
   BA_Dashboard: <BaDash />,
   BA_Users: <BaUsers />,
   BA_Invite: <BaInvite />,
-  BA_Permissions: <BaPerms />,
+  BA_Permissions: <BaUsers />,
   BA_Audit: <BaAudit />,
   AUD_Dashboard: <AudDash />,
   AUD_Cases: <AudCases />,
@@ -177,7 +176,6 @@ const SCREENS = {
   SA_Health: <SaHealth />,
   PA_Jobs: <PaJobs />,
   SA_Audit: <SaAudit />,
-  SA_Settings: <SuperSettings />,
   PA_Dashboard: <PlatformDashboard />,
   PA_Tenants: <PlatformTenants />,
   PA_Network: <PlatformNetwork />,

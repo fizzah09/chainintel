@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Btn, Card, Chip, DataTable, Head, Note, Row, TextIn, useToast } from '../../../components/ui';
+import { Btn, Card, Chip, DataTable, Head, Note, Row, useToast } from '../../../components/ui';
 import { useStore, act } from '../../../mocks/store';
 import { ENGINE, CAT_NAME, MODEL_INFO, LABEL_SOURCES } from '../../../engine';
 
@@ -32,10 +32,40 @@ export function SaRisk() {
     <div style={{ height: 14 }} />
     <Row>
       <Card title="Weights" sub="Maximum points per factor" style={{ flex: '1 1 420px' }}>
-        {Object.keys(pts).map((k) => <div key={k} style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 10 }}><span style={{ flex: 1 }}>{CAT_NAME[k]}</span><input className="in" style={{ width: 90, minHeight: 34 }} type="number" min="0" max="100" aria-label={`Points ${CAT_NAME[k]}`} value={pts[k]} onChange={(e) => setPts({ ...pts, [k]: e.target.value })} /></div>)}
+        {Object.keys(pts).map((k) => (
+          <div key={k} style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
+            <span style={{ flex: '1 1 170px', fontSize: 13.5 }}>{CAT_NAME[k]}</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              aria-label={`Points ${CAT_NAME[k]}`}
+              value={pts[k]}
+              onChange={(e) => setPts({ ...pts, [k]: e.target.value })}
+              style={{ flex: '1.2 1 140px', accentColor: 'var(--pri)', cursor: 'pointer' }}
+            />
+            <span className="mono" style={{ minWidth: 42, textAlign: 'right', fontWeight: 600 }}>{pts[k]} pt</span>
+          </div>
+        ))}
         {!okP && <Chip k="bad">Points must be between 0 and 100</Chip>}
-        <div style={{ height: 8 }} />
-        {decay.map((v, i) => <div key={i} style={{ marginBottom: 10 }}><TextIn label={i === 0 ? 'Direct (1 hop) multiplier' : `${i + 1} hops multiplier`} type="number" value={v} onChange={(x) => setDecay(decay.map((d, j) => (j === i ? x : d)))} /></div>)}
+        <div style={{ height: 10, borderTop: '1px solid #EDF1F6', marginTop: 6, paddingTop: 12 }} />
+        {decay.map((v, i) => (
+          <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
+            <span style={{ flex: '1 1 170px', fontSize: 13.5 }}>{i === 0 ? 'Direct (1 hop) multiplier' : `${i + 1} hops multiplier`}</span>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              aria-label={i === 0 ? 'Direct (1 hop) multiplier' : `${i + 1} hops multiplier`}
+              value={v}
+              onChange={(e) => setDecay(decay.map((d, j) => (j === i ? e.target.value : d)))}
+              style={{ flex: '1.2 1 140px', accentColor: 'var(--pri)', cursor: 'pointer' }}
+            />
+            <span className="mono" style={{ minWidth: 42, textAlign: 'right', fontWeight: 600 }}>{Number(v).toFixed(2)}×</span>
+          </div>
+        ))}
         {!okD && <Chip k="bad">Multipliers must be 0–1 and fall with distance</Chip>}
       </Card>
       <Card title="Tier thresholds" style={{ flex: '1 1 360px' }}>

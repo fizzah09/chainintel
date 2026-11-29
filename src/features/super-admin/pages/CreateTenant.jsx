@@ -10,13 +10,15 @@ export function SaTenantCreate() {
   const [v, setV] = useState({ name: '', plan: 'Professional' });
   const [err, setErr] = useState('');
 
+  const backTo = pathOf(s.session.role === 'pa' ? 'PA_Tenants' : 'SA_Tenants');
+
   const create = () => {
     const n = v.name.trim();
     if (n.length < 3) return setErr('Enter at least 3 characters.');
     if (s.tenants.some((t) => t.name.toLowerCase() === n.toLowerCase())) return setErr('A tenant with this name exists.');
     act.createTenant({ name: n, plan: v.plan });
     toast('Tenant created');
-    nav(pathOf('SA_Tenants'));
+    nav(backTo);
   };
 
   return <>
@@ -27,7 +29,7 @@ export function SaTenantCreate() {
         <SelectIn label="Plan" value={v.plan} onChange={(x) => setV({ ...v, plan: x })} options={['Evaluation', 'Professional', 'Enterprise']} />
       </Stack>
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
-        <Btn onClick={() => nav(pathOf('SA_Tenants'))}>Cancel</Btn>
+        <Btn onClick={() => nav(backTo)}>Cancel</Btn>
         <Btn kind="pri" onClick={create}>Create tenant</Btn>
       </div>
     </Card>
