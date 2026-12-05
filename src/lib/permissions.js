@@ -16,6 +16,8 @@ export function allowed(s, key) {
   const r = s.session.role;
   // Platform staff do not see tenant case, wallet monitoring, transaction tracing, or report data, and do not raise complaints.
   if ((r === 'pa' || r === 'sa') && (/^Case|^Evidence|^Alert|^Watchlist(?!List)|^Wallet|^RiskAssessment|^Transaction|^Trace|^Report/.test(key) || key === 'RaiseComplaint') && key !== 'CaseAuditTrail') return false;
+  // Complaints can only be raised by tenants (Bank Admin).
+  if (key === 'RaiseComplaint' && r !== 'ba') return false;
   // Bank Admin does not access Cases module
   if (r === 'ba' && /^Case/.test(key)) return false;
   // Tenant Management is handled by Platform Admin, not Super Admin.

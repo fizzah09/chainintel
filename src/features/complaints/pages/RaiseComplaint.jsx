@@ -9,16 +9,16 @@ const PROBLEMS = ['Something is not working', 'Wrong or missing data', 'Slow or 
 const SCREENS = ['Dashboard', 'Wallet monitoring', 'Transaction tracing', 'Cases', 'Alerts', 'Reports', 'Users and roles', 'Bank settings', 'Other'];
 const EMPTY = { problem: PROBLEMS[0], where: SCREENS[0], caseId: '', subject: '', details: '', shot: '' };
 
-// Tenant admin (Bank Admin) and platform admins (Platform Admin, Super Admin) can raise a complaint.
+// Only tenants (Bank Admin) can raise a complaint.
 export function RaiseComplaint() {
   const s = useStore(); const toast = useToast(); const nav = useNavigate();
   const [v, setV] = useState(EMPTY);
   const [err, setErr] = useState({});
 
-  if (!['ba', 'pa', 'sa'].includes(s.session.role)) {
+  if (s.session.role !== 'ba') {
     return <>
       <Head title="Raise a complaint" />
-      <Note k="bad" icon="alert">Only the Bank Admin, Platform Admin and Super Admin can raise a complaint.</Note>
+      <Note k="bad" icon="alert">Only tenant administrators (Bank Admin) can raise a complaint.</Note>
     </>;
   }
 

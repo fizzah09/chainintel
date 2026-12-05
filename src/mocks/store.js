@@ -14,10 +14,12 @@ if (!state.tenants || !state.tenants.length) state.tenants = seed().tenants;
 if (!state.providers || !state.providers.length) state.providers = seed().providers;
 state.users = (state.users || []).map((u) => { const a = ACCOUNTS.find((x) => x.email.toLowerCase() === u.email.toLowerCase()); return { ...u, bank: u.bank || a?.bank || state.settings.orgName }; });
 state.complaints = state.complaints.map((c) => { const f = seed().complaints.find((x) => x.id === c.id) || {}; return { ...f, ...c, caseId: c.caseId ?? f.caseId ?? '', thread: c.thread ?? [] }; });
+// Always start at login when the app loads.
+state.session = { authed: false, mfa: false, role: state.session?.role || 'inv', name: state.session?.name || 'Sara Ali', email: state.session?.email || '' };
 setCfg(state.cfg);
 setAsOf(state.monitor.clock);
 const subs = new Set();
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...state, session: { ...state.session, authed: false, mfa: false } })); } catch {} };
 export const getState = () => state;
 export const useStore = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state);
 function mutate(fn) { const d = structuredClone(state); const out = fn(d); state = d; persist(); subs.forEach((f) => f()); return out; }
@@ -193,6 +195,7 @@ export const act = {
   createWatchlist(w) { return mutate((d) => { const id = 'WL-' + d.counters.wl++; d.watchlists.unshift({ id, owner: actor(d), updated: nowIso(), wallets: [], ...w, id }); log(d, 'Created watchlist', w.name); return id; }); },
   updateWatchlist(id, p) { mutate((d) => { Object.assign(d.watchlists.find((x) => x.id === id), p, { updated: nowIso() }); log(d, 'Updated watchlist', id); }); },
   raiseComplaint(v) {
+    if (state.session.role !== 'ba') return null;
     return mutate((d) => {
       const id = 'CMP-' + pad(d.counters.cmp++, 4);
       d.complaints.unshift({ id, by: actor(d), caseId: v.caseId || '', thread: [], subject: v.subject, problem: v.problem, where: v.where, details: v.details, shot: v.shot || '', priority: PRIORITY[v.problem] || 'Low', status: 'Open', handledBy: '', raisedAt: nowIso(), updated: nowIso(), reply: '' });
